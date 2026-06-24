@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://cmm4brli063py"]
 
 [ext_resource type="PackedScene" uid="uid://160vh22pr7qo" path="res://scenes/player.tscn" id="1_o5qli"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_0fex3"]
-size = Vector2(100, 100)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0fex3"]
-size = Vector3(100, 0.2, 100)
+[ext_resource type="Script" uid="uid://boc8tl8ygj0mb" path="res://scripts/terrain_generator.gd" id="2_0wfyh"]
 
 [node name="Main" type="Node3D" unique_id=2097460066]
 
@@ -14,14 +9,8 @@ size = Vector3(100, 0.2, 100)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1305852638]
 
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=1601609565]
-mesh = SubResource("PlaneMesh_0fex3")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=855962318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=222418242]
-shape = SubResource("BoxShape3D_0fex3")
-
 [node name="Player" parent="." unique_id=143052540 instance=ExtResource("1_o5qli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
+
+[node name="Terrain" type="StaticBody3D" parent="." unique_id=52178314]
+script = ExtResource("2_0wfyh")

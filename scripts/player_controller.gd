@@ -5,14 +5,42 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var gravity: float = 12.0
 @export var mouse_sensitivity: float = 0.0025
+@export var max_fall_speed: float = 20.0
 
 @onready var camera: Camera3D = $Camera3D
 
-var pitch := 0.0
+var pitch: float = 0.0
 
 
 func _ready() -> void:
+	setup_collision()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func setup_collision() -> void:
+	motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
+	up_direction = Vector3.UP
+	floor_snap_length = 0.5
+	floor_max_angle = deg_to_rad(55.0)
+	safe_margin = 0.08
+
+	collision_layer = 1
+	collision_mask = 1
+
+	var shape_node := get_node_or_null("CollisionShape3D") as CollisionShape3D
+
+	if shape_node == null:
+		shape_node = CollisionShape3D.new()
+		shape_node.name = "CollisionShape3D"
+		add_child(shape_node)
+
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.35
+	capsule.height = 1.8
+
+	shape_node.shape = capsule
+	shape_node.disabled = false
+	shape_node.position = Vector3.ZERO
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -38,17 +66,21 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("sprint"):
 		current_speed *= sprint_multiplier
 
-	if direction:
+	if direction.length() > 0.0:
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, walk_speed)
 		velocity.z = move_toward(velocity.z, 0.0, walk_speed)
 
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-	else:
+	if is_on_floor():
+		if velocity.y < 0.0:
+			velocity.y = -0.5
+
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
+	else:
+		velocity.y -= gravity * delta
+		velocity.y = max(velocity.y, -max_fall_speed)
 
 	move_and_slide()
