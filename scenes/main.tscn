@@ -3,14 +3,24 @@
 [ext_resource type="PackedScene" uid="uid://160vh22pr7qo" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://boc8tl8ygj0mb" path="res://scripts/terrain_generator.gd" id="2_0wfyh"]
 
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 1
+background_color = Color(0.003921569, 0.19215687, 0.5803922, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.65882355, 1, 1)
+ambient_light_energy = 0.7
+
 [node name="Main" type="Node3D" unique_id=2097460066]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1163856533]
+environment = SubResource("Environment_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1305852638]
+transform = Transform3D(0.81915206, -0.46984634, 0.32898995, 0, 0.57357645, 0.81915206, -0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_energy = 2.0
 
 [node name="Player" parent="." unique_id=143052540 instance=ExtResource("1_o5qli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28, 0)
 
 [node name="Terrain" type="StaticBody3D" parent="." unique_id=52178314]
 script = ExtResource("2_0wfyh")
