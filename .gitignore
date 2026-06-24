@@ -1,0 +1,19 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# godot imports/cache
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# generated files
+generated_assets/
+*.tmp
+*.log
+
+# os/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
